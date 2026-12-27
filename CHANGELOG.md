@@ -1,0 +1,25 @@
+# Changelog
+
+## V5 — Localization coverage
+- Added 588 absent English labels and 3,186 French labels; static coverage across 2,943 active IDs. Generated from locally installed data, preserving existing names where available. Live check pending.
+
+
+## V4 — Campaign portrait repair
+- Generated 2,777 campaign card IDs with 11,108 four-state TGA frames and matching native EBM references. All headers/paths statically validated.
+- 686 exact/original source cards, 2,090 local V3-derived cards, and one vanilla exact Russian supply crate source. French officer 1914/1915/1916 matched to existing portraits, 1918 to nearest matching officer asset.
+- Local source artwork is processed during build, not stored in Git. Live verification remained outstanding when the archive was built.
+
+## V3 — Skirmish polish
+- Added 7,422 card aliases and 220 category aliases. Reused existing WW1 images locally.
+- Normalized 282 excessive base costs only in Skirmish, mapping prices above 500 MP using a monotonic logarithmic curve, cap resulting from source maximum 15,000 → 2,075 before crew costs; ≤500 unchanged.
+- Text corrections, faction/cohort labels and additional visual repairs. No measured FPS claim.
+
+## V2 — Lobby and technology graph
+- Added native all-round doctrine and era declarations, removing the empty army selector. France vs Austria in 1918 Skirmish successfully launched; player and AI could purchase units.
+- Conquest research gates organized using local links; preserves original available assets and identifiers.
+- Corrected known malformed roster identifiers and duplicate records.
+
+## V1 — Initial patch
+- Separated campaign and skirmish logic without editing original game or upstream mod files.
+- 12 malformed texture-size corrections, preserving the original compressed payload, generated entirely locally.
+- Tested the Austro-Hungarian Dynamic Conquest tree and officer unlock.

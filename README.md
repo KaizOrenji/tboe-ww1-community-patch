@@ -4,35 +4,45 @@ Unofficial community patch for **Call to Arms – Gates of Hell: Ostfront 1.069.
 
 This repository contains **build scripts only**. All game and Workshop source material, art, modified localization files, generated unit definitions, converted portraits, archives and distributable builds must be generated locally from your own authorized installed copies. None of those inputs or outputs are required or included in Git. Thanks to the upstream Workshop creators EmperorOfFinland, teamza12317-teerapat, and shutkar92.strelkov for their work on The Total Battle of Empires. This project is independent; it is not affiliated with or endorsed by Barbedwire Studios, Digitalmindsoft, or the upstream mod creators. Upstream game and Workshop assets remain their respective owners' property. Do not redistribute generated archives without appropriate permission.
 
-## Native-only choice (recommended)
+## One integrated release
 
-The default core build uses exact existing native game models and does not enable approximate local 3D variants. The strict V19 configuration is the native-only core plus the optional [exact-native British Mark IV cosmetic skin](optional/markiv-native-skin-v19/README.md). That local workflow retains original native game geometry, animations, volumes and definition, changing only a cosmetic diffuse skin. It is not enabled automatically. A separate [V20 refined historical Mark II visual candidate](optional/markii-refined-v20/README.md) is available for users who opt into visual recreations; it reuses native Mark I gameplay and is not an exact Mark II model or part of strict V19.
+The primary build produces a **single Community Patch submod**: native core V16, the exact-native British Mark IV cosmetic skin, refined historical Mark II visual recreation, and revised high-fidelity FWD Type B and Peerless transport visuals. No separate optional mods, overlay merging or per-vehicle activation is needed. The Mark IV skin retains exact existing native geometry and the native model definition. The Mark II and two trucks are high-quality historical visual recreations using original game-native behavior, not exact historic mechanical models. No real-world functional simulation is added.
 
-**Experimental historical display-model sources** in `optional/ambulances-v13`, `optional/logistics-models`, `optional/logistics-v18`, and `optional/logistics-v19` are retained as source history for opt-in local experimentation. They are approximate visual adaptations, not exact validated native models. They are not installed, enabled, or recommended for an exact-only configuration. Do not mix them into the strict package. No generated model or texture files are included in this repository.
+The `optional/` directory retains individual development sources and provenance only. The release builder automatically invokes the three local art workflows required for the four verified visual assets. Older experimental approximate models, medical variants and unfinished rare-vehicle prototypes are not included in this release; their sources are not gameplay toggles and should not be mixed into the assembled package. They remain development work rather than finished release content.
+
 ## Requirements
 
-- Windows, PowerShell 7.x (System.Drawing and .NET ZIP support).
-- Node.js 22.15+ (the generator uses built-in CRC32 support; tested on Node 26).
-- An installed copy of game 1.069.0, required DLCs for the upstream mod, plus the Workshop dependency 3837084006. Steam App ID 400750.
-- At least 12 GB free temporary disk space (multiple locally generated interface archives). Source archives remain read-only.
-- The exact upstream beta version used in December 2026; later versions may introduce incompatible data. The generator validates expected structures and can stop if upstream changes.
+- Windows, PowerShell 7.x (System.Drawing and .NET ZIP support), Node.js 22.15+ (tested on Node 26).
+- Authorized local game 1.069.0, required DLCs for the upstream mod, and Workshop dependency 3837084006 (Steam App ID 400750).
+- Blender 5.2.6, a compatible independently obtained GEM2 GoH vehicle import/export toolkit providing `gem2_goh_tools.vehicle_io`, Microsoft DirectXTex `texconv` utility, and Python 3 (Blender bundled Python can be detected automatically, or specify `-PythonPath`). These external tools are prerequisites, not included or downloaded by the build.
+- At least 18 GB free temporary disk space. Choose a new private output directory **outside** the source checkout, original game and Workshop mod. The builder writes all intermediate art and final output there; source archives remain read-only.
+- The tested upstream beta version from December 2026; later versions may introduce incompatible data. Exact-source validation stops on unexpected inputs rather than silently replacing them.
 
-## Build locally
+## Build the complete release with one command
 
 From the repository in a PowerShell 7 terminal:
 
 ```powershell
-pwsh -NoProfile -File ./build.ps1 -GameRoot 'X:\SteamLibrary\steamapps\common\Call to Arms - Gates of Hell' -WorkshopMod 'X:\SteamLibrary\steamapps\workshop\content\400750\3837084006'
+pwsh -NoProfile -File ./build-release.ps1 `
+    -GameRoot 'X:\SteamLibrary\steamapps\common\Call to Arms - Gates of Hell' `
+    -WorkshopMod 'X:\SteamLibrary\steamapps\workshop\content\400750\3837084006' `
+    -Output 'X:\TBOE-WW1-community-release' `
+    -BlenderPath 'X:\Blender\blender.exe' `
+    -ExporterRoot 'X:\gem2-toolkit' `
+    -TexconvPath 'X:\DirectXTex\texconv.exe'
 ```
 
-Pass a new `-Output 'X:\path\new-build'` directory if desired; default is `./build`. Existing directories are deliberately rejected. The script runs Conquest and Skirmish generators, constructs V3 native menu aliases, generates local text and DDS repairs, creates the V4 campaign card archive, V7 native skirmish cards, V8 native-style category cards, V9 faction-specific infantry grouping, V10 logistics, V11 character groups, V12 support gaps, V14 additional passenger/transport vehicles, V15 armored-car categories, V16 native Garford and armored-car era carry-forwards, repairs coalition flag references and Namur 8v8 metadata/spawn placement, merges isolated outputs, and generates V6 language catalogs. It does not launch Steam or install anything. Outputs are local only. The default source-only core does **not** include V13 experimental local model/texture conversions (ambulances or the British Mark IV cosmetic model); no catalog entries requiring those local-only model assets are enabled by build.ps1. The optional Mark IV catalog script requires a compatible independently prepared local asset and graphics; it is not called by the public build. V16 optional local Fiat 18 BL, Peugeot Type 1525 and Latil TAR model generators are also **not** called or installed by the core build. See [optional local logistics workflow](optional/logistics-models/README.md) for the separate source-only procedure. A later optional [V18 logistics expansion](optional/logistics-v18/README.md) also remains separate and requires the optional V16 logistics overlay first. The [V19 logistics workflows](optional/logistics-v19/README.md) remain optional and follow V18; the Balkan portion additionally requires a compatible independently prepared Ford ambulance overlay; see the [optional V13 ambulance source workflow](optional/ambulances-v13/README.md). The France/Austria medical source workflow is now included.
+If needed, supply `-PythonPath 'X:\Python\python.exe'` and `-NodePath 'X:\Node\node.exe'`. The builder runs the native core (`build.ps1`, an internal component), creates the exact skin and three visual recreations in an isolated scratch folder, validates native donor data, builds their catalogues, merges them in dependency order, packs their native interface aliases into the existing archive, and checks prior entries for CRC/length preservation. It finishes with **one** ready-to-use `X:\TBOE-WW1-community-release\package` folder and `release-validation.json`. No manual intermediate merge, individual vehicle installation, or additional mod activation is required. Neither the builder nor the validator launches, installs, or publishes the game or mod.
 
-The source-only pipeline runs all generators and validates inputs as it builds. A fresh isolated build completed through V15, followed by V16 core regression tests on that clean package. Final validation checked 30 rosters, 56 added catalogue IDs, 592 native TGA states, all ten locales (zero missing or duplicate added-unit labels), and 5,958 distinct default localization contexts with no exact duplicates. The ten armored-car era carry-forwards and seven source-backed crew pricing declarations were also verified. See generated `core-validation.json`. The earlier locally generated patch was tested in game for selected features, not across every faction and phase; later V14/V15 additions and custom categories require live game confirmation.
+### Verification status
 
+- The native core was built from scratch through V15, followed by V16 core regression tests on that clean package.
+- Each current visual addition was generated locally and validated separately; the four additions were assembled into the current V20 local candidate. The final integrated candidate passed the same read-only release validator: 2,753 Skirmish purchases, 2,895 active research entries including tech, 60 added catalogue IDs, six new icon identities / 72 native TGA states, all ten locales with no missing added labels or exact duplicate contexts, and exactly the four current visual assets. Prior native files/rigs were validated by the individual generators.
+- The new unified `build-release.ps1` orchestration has been syntax checked, and its merge routine passed a synthetic regression test, but its entire fresh Blender/extraction/texture conversion/build process has **not** been run end-to-end from scratch in this source-staging pass. The local assembled candidate and final validator are verified; the new single-command clean release is not yet a runtime-tested build. No claim of exact historical geometry for the three recreations, perfect multiplayer balance, or measured FPS gains.
 ## Install / remove
 
 1. Close the game.
-2. Copy the contents of the generated `build/package` folder into a new local mod folder under `<GameRoot>/mods/TBOE_WW1_Polish_Patch`.
+2. Copy the contents of the generated `<Output>/package` folder into a new local mod folder under `<GameRoot>/mods/TBOE_WW1_Polish_Patch`.
 3. Activate the original TBOE Workshop mod first and the Community Patch second in Extras → Mods.
 4. Start a **new Dynamic Conquest**. Old campaign saves use the prior research layout and may be incompatible. For multiplayer, all players need matching versions and activation order.
 5. Remove the patch by deactivating it and deleting only that local mod folder. Do not delete the upstream mod or original game.

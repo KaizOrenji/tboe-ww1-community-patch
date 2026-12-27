@@ -1,5 +1,10 @@
 # Changelog
 
+## V20 - One integrated local release
+- New primary `build-release.ps1` command builds the native core and merges the exact-native Mark IV cosmetic skin plus the refined Mark II, FWD Type B and Peerless historical display recreations into one generated package. Older approximate/unfinished development models are not enabled.
+- Preserves prior packed interface entries, validates locale uniqueness and native frames, and produces one `release-validation.json`. Existing assembled V20 candidate validated at 2,753 Skirmish purchases, 2,895 active research entries, 60 added catalogue IDs, 72 added native TGA states, ten locales and four visual assets.
+- Source-only unified orchestration syntax validated; full fresh end-to-end art/toolchain build and runtime testing remain pending. Generated donor-derived content is not included in Git.
+
 ## V16 - Native Garford and historically supported existing catalog persistence
 - Adds the existing native Garford-Putilov catalogue identity and art to both modes. Ten existing armored-car purchases now carry forward into appropriate later Skirmish periods; seven missing game crew price declarations use exact source-era values. Existing entities and behavior unchanged.
 - Final default localization dedup removes 19 audited exact duplicate keys while preserving all distinct contexts and case aliases. The portable core regression test validates 56 new IDs, 592 native icon states, 10 locales, and 5,958 unique default contexts.

@@ -4,6 +4,7 @@
 !/README.md
 !/CHANGELOG.md
 !/build.ps1
+!/build-release.ps1
 !/mod.info
 !/scripts/
 !/scripts/*.ps1
@@ -88,9 +89,19 @@
 !/optional/markii-refined-v20/Build-RenderedVehicleIcons.ps1
 !/optional/markii-refined-v20/Paint-MarkII-Historical.ps1
 !/optional/markii-refined-v20/README.md
+!/optional/uk-logistics-hifi-v20/
+!/optional/uk-logistics-hifi-v20/Build-LogisticsArt.ps1
+!/optional/uk-logistics-hifi-v20/check.py
+!/optional/uk-logistics-hifi-v20/create.py
+!/optional/uk-logistics-hifi-v20/historical-notes.md
+!/optional/uk-logistics-hifi-v20/inspect.py
+!/optional/uk-logistics-hifi-v20/README.md
+!/optional/uk-logistics-hifi-v20/Build-LogisticsUKHiFiV20.ps1
 !/optional/markii-refined-v20/Render-Refined.py
 !/optional/ambulances-v13/render-fiat15-transparent.py
 !/optional/ambulances-v13/render-fordt.py
+
+!/optional/uk-logistics-hifi-v20/Build-LogisticsUKHiFiV20.ps1
 
 # Deny generated artifacts even if placed inside scripts.
 **/*.pak

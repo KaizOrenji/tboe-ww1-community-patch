@@ -6,7 +6,7 @@ This repository contains **build scripts only**. All game and Workshop source ma
 
 ## Native-only choice (recommended)
 
-The default core build uses exact existing native game models and does not enable approximate local 3D variants. The strict V19 configuration is the native-only core plus the optional [exact-native British Mark IV cosmetic skin](optional/markiv-native-skin-v19/README.md). That local workflow retains original native game geometry, animations, volumes and definition, changing only a cosmetic diffuse skin. It is not enabled automatically.
+The default core build uses exact existing native game models and does not enable approximate local 3D variants. The strict V19 configuration is the native-only core plus the optional [exact-native British Mark IV cosmetic skin](optional/markiv-native-skin-v19/README.md). That local workflow retains original native game geometry, animations, volumes and definition, changing only a cosmetic diffuse skin. It is not enabled automatically. A separate [V20 refined historical Mark II visual candidate](optional/markii-refined-v20/README.md) is available for users who opt into visual recreations; it reuses native Mark I gameplay and is not an exact Mark II model or part of strict V19.
 
 **Experimental historical display-model sources** in `optional/ambulances-v13`, `optional/logistics-models`, `optional/logistics-v18`, and `optional/logistics-v19` are retained as source history for opt-in local experimentation. They are approximate visual adaptations, not exact validated native models. They are not installed, enabled, or recommended for an exact-only configuration. Do not mix them into the strict package. No generated model or texture files are included in this repository.
 ## Requirements

@@ -82,6 +82,13 @@
 !/optional/markiv-native-skin-v19/check-markiv-art.py
 !/optional/markiv-native-skin-v19/create-markiv-skin-art.py
 !/optional/markiv-native-skin-v19/README.md
+!/optional/markii-refined-v20/
+!/optional/markii-refined-v20/Build-MarkIIRefinedCatalogV20.ps1
+!/optional/markii-refined-v20/Build-RefinedMarkIIArt.ps1
+!/optional/markii-refined-v20/Build-RenderedVehicleIcons.ps1
+!/optional/markii-refined-v20/Paint-MarkII-Historical.ps1
+!/optional/markii-refined-v20/README.md
+!/optional/markii-refined-v20/Render-Refined.py
 !/optional/ambulances-v13/render-fiat15-transparent.py
 !/optional/ambulances-v13/render-fordt.py
 

@@ -1,0 +1,172 @@
+Two-horse team|Zweigespann|Tiro de dos caballos|Tiro a due cavalli|Zaprzęg dwukonny|Парная упряжка|Парна упряжка|İki atlı koşum|双马挽队
+Supply horse|Versorgungspferd|Caballo de suministros|Cavallo da rifornimento|Koń zaopatrzeniowy|Вьючная лошадь|В'ючний кінь|İkmal atı|补给马
+Army transport wagon|Heerestransportwagen|Carro de transporte militar|Carro da trasporto militare|Wóz transportowy armii|Армейская транспортная повозка|Армійський транспортний віз|Askerî nakliye arabası|军用运输马车
+Supply wagon|Versorgungswagen|Carro de suministros|Carro da rifornimento|Wóz zaopatrzeniowy|Повозка снабжения|Віз постачання|İkmal arabası|补给马车
+Infantry supply crate|Infanterie-Nachschubkiste|Caja de suministros de infantería|Cassa rifornimenti fanteria|Skrzynia zaopatrzenia piechoty|Ящик снабжения пехоты|Ящик постачання піхоти|Piyade ikmal sandığı|步兵补给箱
+Large ammunition cart|Großer Munitionswagen|Carro grande de munición|Carro munizioni grande|Duży wóz amunicyjny|Большая повозка с боеприпасами|Великий віз боєприпасів|Büyük mühimmat arabası|大型弹药车
+Ammunition cart|Munitionswagen|Carro de munición|Carro munizioni|Wóz amunicyjny|Повозка с боеприпасами|Віз боєприпасів|Mühimmat arabası|弹药车
+Artillery ammunition caisson|Artilleriemunitionswagen|Cajón de munición de artillería|Cassone munizioni d'artiglieria|Jaszcz artyleryjski|Артиллерийский зарядный ящик|Артилерійський зарядний ящик|Topçu mühimmat arabası|炮兵弹药车
+Artillery limber|Artillerieprotze|Armón de artillería|Avantreno d'artiglieria|Przodek artyleryjski|Артиллерийский передок|Артилерійський передок|Topçu koşum arabası|火炮前车
+Armoured car|Panzerwagen|Automóvil blindado|Autoblindo|Samochód pancerny|Бронеавтомобиль|Бронеавтомобіль|Zırhlı otomobil|装甲汽车
+Armored car|Panzerwagen|Automóvil blindado|Autoblindo|Samochód pancerny|Бронеавтомобиль|Бронеавтомобіль|Zırhlı otomobil|装甲汽车
+Armoured train|Panzerzug|Tren blindado|Treno blindato|Pociąg pancerny|Бронепоезд|Бронепоїзд|Zırhlı tren|装甲列车
+Anti-aircraft gun|Flugabwehrkanone|Cañón antiaéreo|Cannone antiaereo|Działo przeciwlotnicze|Зенитное орудие|Зенітна гармата|Uçaksavar topu|高射炮
+Anti-tank gun|Panzerabwehrkanone|Cañón antitanque|Cannone anticarro|Działo przeciwpancerne|Противотанковое орудие|Протитанкова гармата|Tanksavar topu|反坦克炮
+Infantry gun|Infanteriegeschütz|Cañón de infantería|Cannone da fanteria|Działo piechoty|Пехотное орудие|Піхотна гармата|Piyade topu|步兵炮
+Light field gun|Leichtes Feldgeschütz|Cañón de campaña ligero|Cannone da campagna leggero|Lekkie działo polowe|Лёгкое полевое орудие|Легка польова гармата|Hafif sahra topu|轻型野战炮
+Heavy field gun|Schweres Feldgeschütz|Cañón de campaña pesado|Cannone da campagna pesante|Ciężkie działo polowe|Тяжёлое полевое орудие|Важка польова гармата|Ağır sahra topu|重型野战炮
+Field gun|Feldgeschütz|Cañón de campaña|Cannone da campagna|Działo polowe|Полевое орудие|Польова гармата|Sahra topu|野战炮
+Mountain gun|Gebirgsgeschütz|Cañón de montaña|Cannone da montagna|Działo górskie|Горное орудие|Гірська гармата|Dağ topu|山炮
+Railway gun|Eisenbahngeschütz|Cañón ferroviario|Cannone ferroviario|Działo kolejowe|Железнодорожное орудие|Залізнична гармата|Demiryolu topu|铁路炮
+Machine gun|Maschinengewehr|Ametralladora|Mitragliatrice|Karabin maszynowy|Пулемёт|Кулемет|Makineli tüfek|机枪
+Machinegun|Maschinengewehr|Ametralladora|Mitragliatrice|Karabin maszynowy|Пулемёт|Кулемет|Makineli tüfek|机枪
+MG crew|MG-Trupp|Dotación de ametralladora|Serventi mitragliatrice|Obsługa karabinu maszynowego|Пулемётный расчёт|Кулеметний розрахунок|Makineli tüfek mürettebatı|机枪组
+Mortar crew|Mörsertrupp|Dotación de mortero|Serventi mortaio|Obsługa moździerza|Миномётный расчёт|Мінометний розрахунок|Havan mürettebatı|迫击炮组
+Artillery crew|Geschützbedienung|Dotación de artillería|Serventi d'artiglieria|Obsługa działa|Орудийный расчёт|Гарматний розрахунок|Topçu mürettebatı|炮兵班
+Tank crew|Panzerbesatzung|Tripulación de tanque|Equipaggio carri|Załoga czołgu|Экипаж танка|Екіпаж танка|Tank mürettebatı|坦克乘员
+Automatic rifle section|Trupp mit automatischen Gewehren|Sección de fusiles automáticos|Squadra fucili automatici|Sekcja karabinów automatycznych|Отделение автоматических винтовок|Відділення автоматичних гвинтівок|Otomatik tüfek timi|自动步枪班
+Rifle grenade section|Gewehrgranatentrupp|Sección de granadas de fusil|Squadra granate da fucile|Sekcja granatów nasadkowych|Отделение винтовочных гранат|Відділення гвинтівкових гранат|Tüfek bombası timi|枪榴弹班
+Rifle grenade|Gewehrgranate|Granada de fusil|Granata da fucile|Granat nasadkowy|Винтовочная граната|Гвинтівкова граната|Tüfek bombası|枪榴弹
+Rifle section|Schützengruppe|Sección de fusileros|Squadra fucilieri|Sekcja strzelców|Стрелковое отделение|Стрілецьке відділення|Piyade tüfek timi|步枪班
+Bombers section|Granatentrupp|Sección de granaderos|Squadra granatieri|Sekcja grenadierów|Гренадерское отделение|Гренадерське відділення|Bombacı timi|投弹兵班
+Reconnaissance section|Aufklärungstrupp|Sección de reconocimiento|Squadra esploratori|Sekcja rozpoznawcza|Разведывательное отделение|Розвідувальне відділення|Keşif timi|侦察班
+Assault section|Sturmtrupp|Sección de asalto|Squadra d'assalto|Sekcja szturmowa|Штурмовое отделение|Штурмове відділення|Taarruz timi|突击班
+Infantry section|Infanteriegruppe|Sección de infantería|Squadra fanteria|Sekcja piechoty|Пехотное отделение|Піхотне відділення|Piyade timi|步兵班
+Infantry regiment|Infanterieregiment|Regimiento de infantería|Reggimento di fanteria|Pułk piechoty|Пехотный полк|Піхотний полк|Piyade alayı|步兵团
+Infantry battalion|Infanteriebataillon|Batallón de infantería|Battaglione di fanteria|Batalion piechoty|Пехотный батальон|Піхотний батальйон|Piyade taburu|步兵营
+Infantry brigade|Infanteriebrigade|Brigada de infantería|Brigata di fanteria|Brygada piechoty|Пехотная бригада|Піхотна бригада|Piyade tugayı|步兵旅
+Infantry division|Infanteriedivision|División de infantería|Divisione di fanteria|Dywizja piechoty|Пехотная дивизия|Піхотна дивізія|Piyade tümeni|步兵师
+Cavalry regiment|Kavallerieregiment|Regimiento de caballería|Reggimento di cavalleria|Pułk kawalerii|Кавалерийский полк|Кавалерійський полк|Süvari alayı|骑兵团
+Cavalry battalion|Kavalleriebataillon|Batallón de caballería|Battaglione di cavalleria|Batalion kawalerii|Кавалерийский батальон|Кавалерійський батальйон|Süvari taburu|骑兵营
+Reserve regiment|Reserveregiment|Regimiento de reserva|Reggimento di riserva|Pułk rezerwowy|Резервный полк|Резервний полк|İhtiyat alayı|预备役团
+Reserve battalion|Reservebataillon|Batallón de reserva|Battaglione di riserva|Batalion rezerwowy|Резервный батальон|Резервний батальйон|İhtiyat taburu|预备役营
+Reserve division|Reservedivision|División de reserva|Divisione di riserva|Dywizja rezerwowa|Резервная дивизия|Резервна дивізія|İhtiyat tümeni|预备役师
+Mountain infantry|Gebirgsinfanterie|Infantería de montaña|Fanteria da montagna|Piechota górska|Горная пехота|Гірська піхота|Dağ piyadesi|山地步兵
+Light infantry|Leichte Infanterie|Infantería ligera|Fanteria leggera|Lekka piechota|Лёгкая пехота|Легка піхота|Hafif piyade|轻步兵
+Marine infantry|Marineinfanterie|Infantería de marina|Fanteria di marina|Piechota morska|Морская пехота|Морська піхота|Deniz piyadesi|海军陆战队
+Marine recruits|Marinerekruten|Reclutas de marina|Reclute di marina|Rekruci piechoty morskiej|Новобранцы морской пехоты|Новобранці морської піхоти|Deniz piyadesi acemileri|海军陆战队新兵
+Army group|Heeresgruppe|Grupo de ejércitos|Gruppo d'armate|Grupa armii|Группа армий|Група армій|Ordular grubu|集团军群
+Command group|Führungsgruppe|Grupo de mando|Gruppo comando|Grupa dowodzenia|Командная группа|Командна група|Komuta grubu|指挥组
+Command squad|Führungstrupp|Escuadra de mando|Squadra comando|Drużyna dowodzenia|Командное отделение|Командне відділення|Komuta timi|指挥班
+Headquarters|Stab|Cuartel general|Comando|Sztab|Штаб|Штаб|Karargâh|司令部
+Platoon HQ|Zugführung|Mando de pelotón|Comando plotone|Dowództwo plutonu|Управление взвода|Управління взводу|Takım komutası|排指挥部
+Company HQ|Kompanieführung|Mando de compañía|Comando compagnia|Dowództwo kompanii|Управление роты|Управління роти|Bölük komutası|连指挥部
+Medical squad|Sanitätstrupp|Escuadra sanitaria|Squadra sanitaria|Drużyna sanitariuszy|Санитарное отделение|Санітарне відділення|Sağlık timi|医疗班
+Engineer squad|Pioniertrupp|Escuadra de zapadores|Squadra genieri|Drużyna saperów|Сапёрное отделение|Саперне відділення|İstihkâm timi|工兵班
+Signal corps|Nachrichtentruppe|Cuerpo de transmisiones|Corpo trasmissioni|Wojska łączności|Войска связи|Війська зв'язку|Muhabere birliği|通信兵
+Signal team|Nachrichtentrupp|Equipo de transmisiones|Squadra trasmissioni|Drużyna łączności|Группа связи|Група зв'язку|Muhabere timi|通信组
+Supply squad|Nachschubtrupp|Escuadra de suministros|Squadra rifornimenti|Drużyna zaopatrzeniowa|Отделение снабжения|Відділення постачання|İkmal timi|补给班
+Flamethrower team|Flammenwerfertrupp|Equipo lanzallamas|Squadra lanciafiamme|Sekcja miotaczy ognia|Огнемётная группа|Вогнеметна група|Alev makinesi timi|火焰喷射器组
+Recon team|Aufklärungstrupp|Equipo de reconocimiento|Squadra esploratori|Sekcja rozpoznawcza|Разведывательная группа|Розвідувальна група|Keşif timi|侦察组
+Sniper team|Scharfschützentrupp|Equipo de francotiradores|Squadra tiratori scelti|Sekcja snajperów|Снайперская группа|Снайперська група|Keskin nişancı timi|狙击组
+Austro-Hungarian|Österreichisch-ungarisch|Austrohúngaro|Austro-ungarico|Austro-węgierski|Австро-венгерский|Австро-угорський|Avusturya-Macaristan|奥匈
+Belgian|Belgisch|Belga|Belga|Belgijski|Бельгийский|Бельгійський|Belçika|比利时
+Bulgarian|Bulgarisch|Búlgaro|Bulgaro|Bułgarski|Болгарский|Болгарський|Bulgar|保加利亚
+British|Britisch|Británico|Britannico|Brytyjski|Британский|Британський|Britanya|英国
+French|Französisch|Francés|Francese|Francuski|Французский|Французький|Fransız|法国
+German|Deutsch|Alemán|Tedesco|Niemiecki|Германский|Німецький|Alman|德国
+Italian|Italienisch|Italiano|Italiano|Włoski|Итальянский|Італійський|İtalyan|意大利
+Russian|Russisch|Ruso|Russo|Rosyjski|Русский|Російський|Rus|俄国
+Serbian|Serbisch|Serbio|Serbo|Serbski|Сербский|Сербський|Sırp|塞尔维亚
+Ottoman|Osmanisch|Otomano|Ottomano|Osmański|Османский|Османський|Osmanlı|奥斯曼
+Turkish|Türkisch|Turco|Turco|Turecki|Турецкий|Турецький|Türk|土耳其
+Canadian|Kanadisch|Canadiense|Canadese|Kanadyjski|Канадский|Канадський|Kanada|加拿大
+Indian|Indisch|Indio|Indiano|Indyjski|Индийский|Індійський|Hint|印度
+Prussian|Preußisch|Prusiano|Prussiano|Pruski|Прусский|Прусський|Prusya|普鲁士
+Scottish|Schottisch|Escocés|Scozzese|Szkocki|Шотландский|Шотландський|İskoç|苏格兰
+Irish|Irisch|Irlandés|Irlandese|Irlandzki|Ирландский|Ірландський|İrlanda|爱尔兰
+Polish|Polnisch|Polaco|Polacco|Polski|Польский|Польський|Polonya|波兰
+Czech|Tschechisch|Checo|Ceco|Czeski|Чешский|Чеський|Çek|捷克
+Latvian|Lettisch|Letón|Lettone|Łotewski|Латышский|Латвійський|Leton|拉脱维亚
+Ukrainian|Ukrainisch|Ucraniano|Ucraino|Ukraiński|Украинский|Український|Ukrayna|乌克兰
+Volunteers|Freiwillige|Voluntarios|Volontari|Ochotnicy|Добровольцы|Добровольці|Gönüllüler|志愿兵
+Volunteer|Freiwilliger|Voluntario|Volontario|Ochotnik|Доброволец|Доброволець|Gönüllü|志愿兵
+Reservists|Reservisten|Reservistas|Riservisti|Rezerwiści|Резервисты|Резервісти|İhtiyat askerleri|预备役士兵
+Recruits|Rekruten|Reclutas|Reclute|Rekruci|Новобранцы|Новобранці|Acemiler|新兵
+Officer|Offizier|Oficial|Ufficiale|Oficer|Офицер|Офіцер|Subay|军官
+Officers|Offiziere|Oficiales|Ufficiali|Oficerowie|Офицеры|Офіцери|Subaylar|军官
+NCO|Unteroffizier|Suboficial|Sottufficiale|Podoficer|Унтер-офицер|Унтерофіцер|Astsubay|士官
+HQ|Stab|Mando|Comando|Sztab|Штаб|Штаб|Karargâh|司令部
+Command|Führung|Mando|Comando|Dowodzenie|Командование|Командування|Komuta|指挥
+Medics|Sanitäter|Sanitarios|Sanitari|Sanitariusze|Санитары|Санітари|Sıhhiye erleri|医疗兵
+Medic|Sanitäter|Sanitario|Sanitario|Sanitariusz|Санитар|Санітар|Sıhhiye eri|医疗兵
+Doctor|Arzt|Médico|Medico|Lekarz|Врач|Лікар|Doktor|医生
+Engineers|Pioniere|Zapadores|Genieri|Saperzy|Сапёры|Сапери|İstihkâmcılar|工兵
+Engineer|Pionier|Zapador|Geniere|Saper|Сапёр|Сапер|İstihkâmcı|工兵
+Sappers|Pioniere|Zapadores|Genieri|Saperzy|Сапёры|Сапери|İstihkâmcılar|工兵
+Sapper|Pionier|Zapador|Geniere|Saper|Сапёр|Сапер|İstihkâmcı|工兵
+Sniper|Scharfschütze|Francotirador|Tiratore scelto|Snajper|Снайпер|Снайпер|Keskin nişancı|狙击手
+Sharpshooter|Scharfschütze|Tirador selecto|Tiratore scelto|Strzelec wyborowy|Меткий стрелок|Влучний стрілець|Keskin nişancı|精确射手
+Observer|Beobachter|Observador|Osservatore|Obserwator|Наблюдатель|Спостерігач|Gözcü|观察员
+Reconnaissance|Aufklärung|Reconocimiento|Ricognizione|Rozpoznanie|Разведка|Розвідка|Keşif|侦察
+Recon|Aufklärung|Reconocimiento|Ricognizione|Rozpoznanie|Разведка|Розвідка|Keşif|侦察
+Scout|Späher|Explorador|Esploratore|Zwiadowca|Разведчик|Розвідник|İzci|侦察兵
+Scouts|Späher|Exploradores|Esploratori|Zwiadowcy|Разведчики|Розвідники|İzciler|侦察兵
+Infantry|Infanterie|Infantería|Fanteria|Piechota|Пехота|Піхота|Piyade|步兵
+Regiment|Regiment|Regimiento|Reggimento|Pułk|Полк|Полк|Alay|团
+Battalion|Bataillon|Batallón|Battaglione|Batalion|Батальон|Батальйон|Tabur|营
+Brigade|Brigade|Brigada|Brigata|Brygada|Бригада|Бригада|Tugay|旅
+Division|Division|División|Divisione|Dywizja|Дивизия|Дивізія|Tümen|师
+Company|Kompanie|Compañía|Compagnia|Kompania|Рота|Рота|Bölük|连
+Platoon|Zug|Pelotón|Plotone|Pluton|Взвод|Взвод|Takım|排
+Squad|Gruppe|Escuadra|Squadra|Drużyna|Отделение|Відділення|Tim|班
+Section|Trupp|Sección|Squadra|Sekcja|Отделение|Відділення|Tim|班
+Team|Trupp|Equipo|Squadra|Zespół|Группа|Група|Tim|组
+Corps|Korps|Cuerpo|Corpo|Korpus|Корпус|Корпус|Kolordu|军
+Cavalry|Kavallerie|Caballería|Cavalleria|Kawaleria|Кавалерия|Кавалерія|Süvari|骑兵
+Dragoons|Dragoner|Dragones|Dragoni|Dragoni|Драгуны|Драгуни|Ejder süvarileri|龙骑兵
+Hussars|Husaren|Húsares|Ussari|Huzarzy|Гусары|Гусари|Hafif süvari|骠骑兵
+Hussar|Husar|Húsar|Ussaro|Huzar|Гусар|Гусар|Hafif süvari|骠骑兵
+Lancers|Ulanen|Lanceros|Lancieri|Ułani|Уланы|Улани|Mızraklı süvari|枪骑兵
+Grenadiers|Grenadiere|Granaderos|Granatieri|Grenadierzy|Гренадеры|Гренадери|Grenadiyerler|掷弹兵
+Grenadier|Grenadier|Granadero|Granatiere|Grenadier|Гренадер|Гренадер|Grenadiyer|掷弹兵
+Guard|Garde|Guardia|Guardia|Gwardia|Гвардия|Гвардія|Muhafız|近卫
+Guards|Garde|Guardias|Guardie|Gwardia|Гвардейцы|Гвардійці|Muhafızlar|近卫
+Reserve|Reserve|Reserva|Riserva|Rezerwa|Резерв|Резерв|İhtiyat|预备役
+Artillery|Artillerie|Artillería|Artiglieria|Artyleria|Артиллерия|Артилерія|Topçu|炮兵
+Ammunition|Munition|Munición|Munizioni|Amunicja|Боеприпасы|Боєприпаси|Mühimmat|弹药
+Supply|Nachschub|Suministros|Rifornimenti|Zaopatrzenie|Снабжение|Постачання|İkmal|补给
+Transport|Transport|Transporte|Trasporto|Transport|Транспорт|Транспорт|Nakliye|运输
+Armour|Panzer|Blindados|Corazzati|Pancerne|Бронетехника|Бронетехніка|Zırhlı|装甲
+Armored|Gepanzert|Blindado|Corazzato|Pancerny|Бронированный|Броньований|Zırhlı|装甲
+Armoured|Gepanzert|Blindado|Corazzato|Pancerny|Бронированный|Броньований|Zırhlı|装甲
+Convoy|Konvoi|Convoy|Convoglio|Konwój|Конвой|Конвой|Konvoy|运输队
+Horse-drawn|Pferdebespannt|De tracción animal|A traino animale|Konny|Конный|Кінний|At çekişli|马拉
+Horses|Pferde|Caballos|Cavalli|Konie|Лошади|Коні|Atlar|军马
+Horse|Pferd|Caballo|Cavallo|Koń|Лошадь|Кінь|At|军马
+Wagon|Wagen|Carro|Carro|Wóz|Повозка|Віз|Araba|马车
+Cart|Karren|Carreta|Carretto|Wózek|Телега|Візок|Araba|小车
+Crate|Kiste|Caja|Cassa|Skrzynia|Ящик|Ящик|Sandık|箱
+Limber|Protze|Armón|Avantreno|Przodek|Передок|Передок|Koşum arabası|前车
+Caisson|Munitionswagen|Cajón|Cassone|Jaszcz|Зарядный ящик|Зарядний ящик|Mühimmat arabası|弹药车
+Light|Leicht|Ligero|Leggero|Lekki|Лёгкий|Легкий|Hafif|轻型
+Medium|Mittel|Medio|Medio|Średni|Средний|Середній|Orta|中型
+Heavy|Schwer|Pesado|Pesante|Ciężki|Тяжёлый|Важкий|Ağır|重型
+Field|Feld|Campaña|Campagna|Polowy|Полевой|Польовий|Sahra|野战
+Mountain|Gebirge|Montaña|Montagna|Górski|Горный|Гірський|Dağ|山地
+Railway|Eisenbahn|Ferroviario|Ferroviario|Kolejowy|Железнодорожный|Залізничний|Demiryolu|铁路
+Howitzer|Haubitze|Obús|Obice|Haubica|Гаубица|Гаубиця|Obüs|榴弹炮
+Mortar|Mörser|Mortero|Mortaio|Moździerz|Миномёт|Міномет|Havan|迫击炮
+Gun|Geschütz|Cañón|Cannone|Działo|Орудие|Гармата|Top|炮
+Cannon|Kanone|Cañón|Cannone|Działo|Пушка|Гармата|Top|炮
+MG|MG|Ametralladora|Mitragliatrice|KM|Пулемёт|Кулемет|Makineli tüfek|机枪
+AA|Flak|Antiaéreo|Antiaereo|Przeciwlotniczy|Зенитный|Зенітний|Uçaksavar|防空
+AT|Pak|Antitanque|Anticarro|Przeciwpancerny|Противотанковый|Протитанковий|Tanksavar|反坦克
+Flamethrower|Flammenwerfer|Lanzallamas|Lanciafiamme|Miotacz ognia|Огнемёт|Вогнемет|Alev makinesi|火焰喷射器
+Rifle|Gewehr|Fusil|Fucile|Karabin|Винтовка|Гвинтівка|Tüfek|步枪
+Grenade|Granate|Granada|Granata|Granat|Граната|Граната|El bombası|手榴弹
+Automatic|Automatisch|Automático|Automatico|Automatyczny|Автоматический|Автоматичний|Otomatik|自动
+Tank|Panzer|Tanque|Carro armato|Czołg|Танк|Танк|Tank|坦克
+Crew|Besatzung|Dotación|Equipaggio|Załoga|Экипаж|Екіпаж|Mürettebat|乘员
+Pilot|Pilot|Piloto|Pilota|Pilot|Пилот|Пілот|Pilot|飞行员
+Aircraft|Flugzeug|Aeronave|Aereo|Samolot|Самолёт|Літак|Uçak|飞机
+Aviation|Luftfahrt|Aviación|Aviazione|Lotnictwo|Авиация|Авіація|Havacılık|航空
+Plane|Flugzeug|Avión|Aereo|Samolot|Самолёт|Літак|Uçak|飞机
+Fighter|Jagdflugzeug|Caza|Caccia|Myśliwiec|Истребитель|Винищувач|Avcı uçağı|战斗机
+Bombers|Bomber|Bombarderos|Bombardieri|Bombowce|Бомбардировщики|Бомбардувальники|Bombardıman uçakları|轰炸机
+Bomber|Bomber|Bombardero|Bombardiere|Bombowiec|Бомбардировщик|Бомбардувальник|Bombardıman uçağı|轰炸机
+Bomb|Bombe|Bomba|Bomba|Bomba|Бомба|Бомба|Bomba|炸弹
+Rocket|Rakete|Cohete|Razzo|Rakieta|Ракета|Ракета|Roket|火箭弹
+Shield|Schild|Escudo|Scudo|Tarcza|Щит|Щит|Kalkan|防盾
+Wheel|Rad|Rueda|Ruota|Koło|Колесо|Колесо|Tekerlek|轮式
+variant|Variante|Variante|Variante|Wariant|Вариант|Варіант|Varyant|改型

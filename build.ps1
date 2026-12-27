@@ -23,6 +23,7 @@ if($LASTEXITCODE -ne 0){throw 'Skirmish generation failed.'}
 & node (Join-Path $s 'pack-icons.cjs') $sk
 if($LASTEXITCODE -ne 0){throw 'Icon archive generation failed.'}
 & (Join-Path $s 'fix-dds.ps1') -ModResource $modRes -Output $fix
+& (Join-Path $s 'fix-headwear.ps1') -ModResource $modRes -GameResource $gameRes -Output $fix
 & (Join-Path $s 'fix-squad-labels.ps1') -Mod $WorkshopMod -Output $fix
 & (Join-Path $s 'fix-french-lobby.ps1') -GameRoot $GameRoot -Output $fix
 & (Join-Path $s 'fix-localizations.ps1') -Mod $WorkshopMod -Output $fix
@@ -41,12 +42,12 @@ foreach($source in @($fix,(Join-Path $c 'patch'),(Join-Path $sk 'patch'))){
 }
 Copy-Item -LiteralPath (Join-Path $Output 'conquest-portraits\interface.pak') -Destination (Join-Path $pkg 'resource\interface.pak')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'mod.info') -Destination $pkg
-& node (Join-Path $s 'generate-localization-v5.cjs') $Output $WorkshopMod $GameRoot
-if($LASTEXITCODE -ne 0){throw 'V5 localization generation failed.'}
-$loc=Join-Path $Output 'localization-v5\localizations'
+& node (Join-Path $s 'generate-localization-v6.cjs') $Output $WorkshopMod $GameRoot
+if($LASTEXITCODE -ne 0){throw 'V6 localization generation failed.'}
+$loc=Join-Path $Output 'localization-v6\localizations'
 foreach($p in Get-ChildItem -LiteralPath $loc -Recurse -File){
  $rel=$p.FullName.Substring($loc.Length+1);$dst=Join-Path (Join-Path $pkg 'localizations') $rel
- if(Test-Path -LiteralPath $dst){throw "Unexpected V5 duplicate file $rel"}
+ if((Test-Path -LiteralPath $dst) -and $rel -notin @('fr\interface\text\dlg_mp.po','fr\interface\text\doctrines_ww1polish.po')){throw "Unexpected V6 duplicate file $rel"}
  [IO.Directory]::CreateDirectory((Split-Path -Parent $dst))|Out-Null
  Copy-Item -LiteralPath $p.FullName -Destination $dst
 }

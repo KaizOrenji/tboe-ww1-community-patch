@@ -1,7 +1,7 @@
 {mod
-    {name "TBOE WW1 - Polish Patch"}
-    {desc "Unofficial compatibility and polish patch for The Total Battle of Empires Beta Test (Workshop 3837084006). Activate TBOE first, then this patch. Start a new Dynamic Conquest. No original files changed."}
-    {tags "WW1 Conquest Skirmish Polish"}
+    {name "TBOE WW1 - Community Patch"}
+    {desc "Unofficial community compatibility and gameplay patch for The Total Battle of Empires Beta Test (Workshop 3837084006). Activate TBOE first, then this patch. Start a new Dynamic Conquest. No original files changed."}
+    {tags "WW1 Conquest Skirmish Community"}
     {minGameVersion "1.069.0"}
     {maxGameVersion "1.069.0"}
 }

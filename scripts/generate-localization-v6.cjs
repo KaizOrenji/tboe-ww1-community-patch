@@ -1,9 +1,9 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib');
-const lab=process.argv[2]; if(!lab || !process.argv[3] || !process.argv[4]) throw Error("Usage: node generate-localization-v5.cjs BUILD_ROOT WORKSHOP_MOD GAME_ROOT");
+const lab=process.argv[2]; if(!lab || !process.argv[3] || !process.argv[4]) throw Error("Usage: node generate-localization-v6.cjs BUILD_ROOT WORKSHOP_MOD GAME_ROOT");
 const mod=process.argv[3];
 const base=process.argv[4];
-const out=path.join(lab,'localization-v5');
+const out=path.join(lab,'localization-v6');
 function zip(file){
  const f=fs.openSync(file,'r'),length=fs.fstatSync(f).size;
  const get=(offset,n)=>{let b=Buffer.alloc(n);if(fs.readSync(f,b,0,n,offset)!==n)throw Error('short read');return b};
@@ -31,13 +31,12 @@ function pot(s,source){
 function catalog(language){
  const ext=language==='default'?'.pot':'.po';let cat=new Map();
  function add(raw,src){for(const e of pot(raw,src)){if(!/^desc\/(squad|entity)\//.test(e.ctxt))continue;if(language==='default'&&e.id.trim())cat.set(e.ctxt,e);else if(language!=='default'&&e.str?.trim())cat.set(e.ctxt,e)}}
- const z=zip(path.join(base,'localizations',language+'.pak'));
- try{for(const n of z.names.filter(n=>n.includes('/interface/text/desc/')&&n.endsWith(ext)))add(z.read(n),'base:'+n)}
- finally{z.close()}
+ const archive=path.join(base,'localizations',language+'.pak');
+ if(fs.existsSync(archive)){const z=zip(archive);try{for(const n of z.names.filter(n=>n.includes('/interface/text/desc/')&&n.endsWith(ext)))add(z.read(n),'base:'+n)}finally{z.close()}}
  // Resolve mod and existing patch filename overrides exactly before loading.
  const dir=path.join(mod,'localizations',language),pdir=path.join(lab,'package','localizations',language);let effective=new Map();
  for(const f of walk(dir).filter(f=>f.endsWith(ext)))effective.set(path.relative(dir,f).toLowerCase(),f);
- for(const f of walk(pdir).filter(f=>f.endsWith(ext)&&!path.basename(f).startsWith('desc_squad_ww1polish_v5.')))effective.set(path.relative(pdir,f).toLowerCase(),f);
+ for(const f of walk(pdir).filter(f=>f.endsWith(ext)&&!/^desc_squad_ww1polish_v[56]\./i.test(path.basename(f))))effective.set(path.relative(pdir,f).toLowerCase(),f);
  for(const f of effective.values())add(fs.readFileSync(f,'utf8'),f);
  return cat
 }
@@ -177,9 +176,9 @@ for(const t of [...targets.values()].sort((a,b)=>a.ID.localeCompare(b.ID))){
  if(t.entity&&!t.ID.startsWith('squad_'))targetKey(t,'desc/entity/'+t.ID,derive(t));
 }
 function poQuote(s){return JSON.stringify(s).replace(/\u2028|\u2029/g,' ')}
-function header(language){return 'msgid ""\nmsgstr ""\n'+['Project-Id-Version: TBOE Polish V5','Language: '+language,'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: 8bit'].map(x=>poQuote(x+'\n')).join('\n')+'\n\n'}
+function header(language){return 'msgid ""\nmsgstr ""\n'+['Project-Id-Version: TBOE Polish V6','Language: '+language,'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: 8bit'].map(x=>poQuote(x+'\n')).join('\n')+'\n\n'}
 function write(rel,data){const f=path.join(out,...rel.split('/'));fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,data,'utf8');return f}
-const relative='interface/text/desc/desc_squad_ww1polish_v5';
+const relative='interface/text/desc/desc_squad_ww1polish_v6';
 const englishPot=header('en')+[...newEn].sort((a,b)=>a[0].localeCompare(b[0])).map(([k,v])=>'msgctxt '+poQuote(k)+'\nmsgid '+poQuote(v)+'\nmsgstr ""\n').join('\n');
 const frenchPo=header('fr')+[...newFr].sort((a,b)=>a[0].localeCompare(b[0])).map(([k,v])=>'msgctxt '+poQuote(k)+'\nmsgid '+poQuote(v.english)+'\nmsgstr '+poQuote(v.french)+'\n').join('\n');
 if(pot(englishPot,'output').length!==newEn.size||pot(frenchPo,'output').length!==newFr.size)throw Error('PO round-trip count mismatch');
@@ -196,4 +195,117 @@ const stats={targets:targets.size,conquestResearch:[...targets.values()].filter(
 write('validation.json',JSON.stringify(stats,null,2));
 console.log(JSON.stringify(stats,null,2));console.log(p1);console.log(p2);
 for(const id of ['squad_horse_double_con_14(fra)','squad_wagon_army_transp3_con_14(fra)','squad_hotchkiss_mle1914_1_con(fra)'])console.log(coverage.find(x=>x.id===id));
+
+
+// V6 locale codes correspond to the actual GoH language depot/archive names.
+// https://store.steampowered.com/app/400750/ ; SteamDB depots 400752..400759, 2123893.
+// Chinese uses ch (not zh-cn) and Ukrainian ua (not uk) in the game's directory layout.
+// Steam/game loader selects localizations/<locale> automatically; no Steam config is rewritten.
+const locales=['de','es','it','pl','ru','ua','tr','ch'];
+const allLocales=['fr',...locales];
+const headers={ch:'zh_CN',ua:'uk',fr:'fr',de:'de',es:'es',it:'it',pl:'pl',ru:'ru',tr:'tr'};
+function readTable(file,columns){let arr=fs.readFileSync(path.join(__dirname,file),'utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(Boolean).map(l=>l.split('|'));if(arr.some(r=>r.length!==columns))throw Error('Invalid table width '+file);return arr}
+const terms=readTable('terminology-v6.txt',9);
+const termMap=new Map(terms.map(row=>[row[0].toLowerCase(),row.slice(1)]));
+if(termMap.size!==terms.length)throw Error('Duplicate glossary terms');
+const quoteRE=s=>s.replace(/[.*+?^\$\{\}()|[\]\\]/g,'\\$&');
+const combined=new RegExp('\\b(?:'+[...termMap.keys()].sort((a,b)=>b.length-a.length).map(quoteRE).join('|')+')\\b','gi');
+function translatedTitle(label,locale){
+ let a=cleanLabel(label),count=0;
+ const index=locales.indexOf(locale);
+ a=a.replace(/\b(\d+)(?:st|nd|rd|th)\b/gi,(_,n)=>{
+  count++;
+  return locale==='ru'||locale==='ua'?n+'-й':locale==='ch'?'第'+n:locale==='es'?n+'.º':locale==='it'?n+'°':n+'.';
+ });
+ a=a.replace(combined,m=>{count++;return termMap.get(m.toLowerCase())[index]});
+ return {label:a.trim()||cleanLabel(label),translated:count>0};
+}
+function writePO(language,rel,entries){let output=header(headers[language]||language)+entries.sort((a,b)=>a[0].localeCompare(b[0])).map(([k,v])=>'msgctxt '+poQuote(k)+'\nmsgid '+poQuote(v.english)+'\nmsgstr '+poQuote(v.translation)+'\n').join('\n');let parsed=pot(output,'output');
+ if(parsed.length!==entries.length||new Set(parsed.map(x=>x.ctxt)).size!==entries.length||parsed.some(x=>!x.str?.trim()||/\?\?\?|\uFFFD/.test(x.str)))throw Error('Invalid localized output '+language+'/'+rel);
+ return write('localizations/'+language+'/'+rel+'.po',output);
+}
+const localeReport={default:{availableVanillaArchive:true,contexts:coverage.length,generated: newEn.size,existing:coverage.length-newEn.size},fr:{availableVanillaArchive:fs.existsSync(path.join(base,'localizations','fr.pak')),contexts:coverage.length,generated:newFr.size,existing:coverage.length-newFr.size}};
+const examplesIds=['squad_horse_double_con_14(fra)','squad_wagon_army_transp3_con_14(fra)','squad_hotchkiss_mle1914_1_con(fra)','squad_officer_1_con_14_fra(fra)'];
+const exampleTranslations={default:{},fr:{}};
+for(const id of examplesIds){let c=coverage.find(x=>x.id===id);if(c){exampleTranslations.default[id]=c.english;exampleTranslations.fr[id]=c.french}}
+for(const loc of locales){
+ const current=catalog(loc),currentCase=new Map([...current].map(([k,v])=>[k.toLowerCase(),v])),generated=[],found=new Map();
+ let existing=0,reusedEntity=0,glossaryTranslated=0,properNameFallback=0,officialFallback=0; const archiveInstalled=fs.existsSync(path.join(base,'localizations',loc+'.pak'));
+ for(const c of coverage){
+  const existingLocal=current.get(c.context)||currentCase.get(c.context.toLowerCase());
+  if(existingLocal?.str?.trim()&&!/\?\?\?|\uFFFD/.test(existingLocal.str)){existing++;found.set(c.context,existingLocal.str);continue}
+  // When the official locale archive is absent, do not overwrite known vanilla contexts.
+  // They will resolve from the official language pack when Steam installs it (or default English).
+  if(!archiveInstalled&&en.get(c.context)?.source?.startsWith('base:')){officialFallback++;found.set(c.context,c.english);continue}
+  let l;
+  if(c.method.startsWith('existing entity label ')){
+   let entityContext='desc/entity/'+c.method.substring('existing entity label '.length),entry=current.get(entityContext)||currentCase.get(entityContext.toLowerCase());
+   if(entry?.str?.trim()&&!/\?\?\?|\uFFFD/.test(entry.str)){
+    l=cleanLabel(entry.str);if(/\bconvoy\b/i.test(c.english)&&!/\bconvoy\b/i.test(entry.id))l+=' '+translatedTitle('Convoy',loc).label;
+    const variant=c.english.match(/\(variant (\d+)\)/i);if(variant)l+=' ('+translatedTitle('variant',loc).label+' '+variant[1]+')';
+    const y=c.english.match(/\((191[4-8])\)$/);if(y&&!l.includes('('+y[1]+')'))l+=' ('+y[1]+')';
+    reusedEntity++;
+   }
+  }
+  if(!l){let t=translatedTitle(c.english,loc);l=t.label;if(t.translated)glossaryTranslated++;else properNameFallback++}
+  if(!l||/\?\?\?|\uFFFD/.test(l)||/^squad_/i.test(l)||(/[_()]/.test(c.id)&&l===c.id))throw Error('Invalid generated label '+loc+' '+c.context+': '+l);
+  if(current.has(c.context)&&/\?\?\?|\uFFFD/.test(current.get(c.context).str||''))throw Error('Invalid existing language key requires manual review '+loc+' '+c.context);
+  generated.push([c.context,{english:c.english,translation:l}]);found.set(c.context,l);
+ }
+ if(found.size!==coverage.length||generated.length+existing+officialFallback!==coverage.length)throw Error('Locale coverage mismatch '+loc);
+ writePO(loc,relative,generated);
+ localeReport[loc]={availableVanillaArchive:fs.existsSync(path.join(base,'localizations',loc+'.pak')),contexts:found.size,generated:generated.length,existing,reusedEntity,glossaryTranslated,properNameFallback,officialFallback};
+ exampleTranslations[loc]={};
+ for(const id of examplesIds){const k='desc/squad/'+id;if(found.has(k))exampleTranslations[loc][id]=found.get(k)}
+}
+// Lobby period names and alliance/country labels; align all translations with the exact English msgid.
+const lobbyRows=readTable('lobby-v6.txt',11),lobbyKeys=new Map(lobbyRows.map(row=>[row[0],row]));
+if(lobbyKeys.size!==lobbyRows.length)throw Error('Duplicate lobby key');
+const originalLobbyFile=path.join(mod,'localizations','default','interface','text','dlg_mp_tboe.pot');
+const originalLobby=fs.readFileSync(originalLobbyFile,'utf8');
+const parsedLobby=pot(originalLobby,originalLobbyFile);
+const checkLobby=[...originalLobby.matchAll(/^msgctxt /gm)].length;
+if(parsedLobby.length!==checkLobby)throw Error('Unparsed original lobby context');
+const effectiveLobby=new Map(parsedLobby.map(e=>[e.ctxt,e.id]));
+for(const row of lobbyRows)effectiveLobby.set(row[0],row[1]);
+const lobbyPOT=header('en')+[...effectiveLobby].map(([k,v])=>'msgctxt '+poQuote(k)+'\nmsgid '+poQuote(v)+'\nmsgstr ""\n').join('\n');
+if(pot(lobbyPOT,'lobbyPOT').length!==effectiveLobby.size)throw Error('Lobby POT coverage');
+write('localizations/default/interface/text/dlg_mp_tboe.pot',lobbyPOT);
+function replacePOKey(raw,key,english,translation){
+ const quoted='"(?:\\\\.|[^"\\\\])*"';
+ const re=new RegExp('^msgctxt '+quoteRE(poQuote(key))+'\\r?\\nmsgid '+quoted+'(?:\\r?\\n'+quoted+')*\\r?\\nmsgstr '+quoted+'(?:\\r?\\n'+quoted+')*','gm');
+ const matches=[...raw.matchAll(re)];
+ const replacement='msgctxt '+poQuote(key)+'\nmsgid '+poQuote(english)+'\nmsgstr '+poQuote(translation);
+ if(matches.length>1)throw Error('Duplicate base lobby context '+key);
+ return matches.length===1?raw.replace(re,()=>replacement):raw.trimEnd()+'\n\n'+replacement+'\n';
+}
+const doctrineFile=path.join(lab,'package','localizations','default','interface','text','doctrines_ww1polish.pot');
+const doctrines=pot(fs.readFileSync(doctrineFile,'utf8'),doctrineFile).filter(x=>x.ctxt.startsWith('mp/lobby/doctrine/'));
+const doctrineNames={fr:['Polyvalente','Liste générale de la Première Guerre mondiale.'],de:['Allround','Allgemeine Einheitenliste des Ersten Weltkriegs.'],es:['Polivalente','Plantilla general de la Primera Guerra Mundial.'],it:['Polivalente','Reparti generici della Prima guerra mondiale.'],pl:['Uniwersalna','Ogólny zestaw jednostek I wojny światowej.'],ru:['Универсальная','Общий набор войск Первой мировой войны.'],ua:['Універсальна','Загальний набір військ Першої світової війни.'],tr:['Çok yönlü','I. Dünya Savaşı genel birlik listesi.'],ch:['通用','第一次世界大战通用部队编制。']};
+if(!doctrines.length||doctrines.some(x=>!['All-round','General-purpose WW1 roster.'].includes(x.id)))throw Error('Unexpected doctrine labels');
+for(const loc of allLocales){
+ const idx=allLocales.indexOf(loc)+2,entries=lobbyRows.map(r=>[r[0],{english:r[1],translation:r[idx]}]);
+ let baseLobby=null;const archive=path.join(base,'localizations',loc+'.pak');
+ if(fs.existsSync(archive)){const z=zip(archive);try{const p=loc+'/interface/text/dlg_mp.po';if(z.names.includes(p))baseLobby=z.read(p)}finally{z.close()}}
+ if(baseLobby){
+  let raw=baseLobby;
+  for(const [k,v] of entries)raw=replacePOKey(raw,k,v.english,v.translation);
+  let entriesParsed=new Map(pot(raw,'lobby').map(e=>[e.ctxt,e]));
+  for(const [k,v] of entries){let e=entriesParsed.get(k);if(!e||e.id!==v.english||e.str!==v.translation)throw Error('Lobby validation mismatch '+loc+' '+k)}
+  write('localizations/'+loc+'/interface/text/dlg_mp.po',raw);
+  localeReport[loc].lobbyMode='base catalog preserved + modified only WW1 labels';
+ }else{
+  writePO(loc,'interface/text/dlg_mp_tboe',entries);
+  localeReport[loc].lobbyMode='mod-specific localization overlay (base archive not installed)';
+ }
+ localeReport[loc].lobbyContexts=entries.length;
+ const dEntries=doctrines.map(e=>[e.ctxt,{english:e.id,translation:doctrineNames[loc][e.id==='All-round'?0:1]}]);
+ writePO(loc,'interface/text/doctrines_ww1polish',dEntries);
+ localeReport[loc].doctrineContexts=dEntries.length;
+}
+localeReport.default.lobbyContexts=effectiveLobby.size;
+localeReport.default.doctrineContexts=doctrines.length;
+const finalReport={...stats,localeCount:10,localeFolders:['default','fr','de','es','it','pl','ru','ua','tr','ch'],localeReport,glossaryTerms:terms.length,lobbyContexts:lobbyRows.length,doctrineContexts:doctrines.length,exampleTranslations,localeSources:{steamStore:'https://store.steampowered.com/app/400750/',french:'https://steamdb.info/depot/400752/',italian:'https://steamdb.info/depot/400753/',german:'https://steamdb.info/depot/400754/',spanish:'https://steamdb.info/depot/400755/',russian:'https://steamdb.info/depot/400756/',simplifiedChinese:'https://steamdb.info/depot/400757/',ukrainian:'https://steamdb.info/depot/400758/',polish:'https://steamdb.info/depot/400759/',turkish:'https://steamdb.info/depot/2123893/'},notes:'Native locale folders are selected by the game. Existing translations are preserved when installed locale archives are available. Generic WW1 terms are translated deterministically; model and historical proper names are preserved. Other locale archives not present here; actual runtime switching is not tested.'};
+write('validation.json',JSON.stringify(finalReport,null,2));
+console.log(JSON.stringify({localeCount:10,localeReport,glossaryTerms:terms.length,lobbyContexts:lobbyRows.length,doctrineContexts:doctrines.length,exampleTranslations},null,2));
 

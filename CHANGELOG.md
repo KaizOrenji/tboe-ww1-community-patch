@@ -1,5 +1,12 @@
 # Changelog
 
+## V6 — Community Patch and multilingual coverage
+- Added native locale folder output for default, fr, de, es, it, pl, ru, ua, tr, ch. Validated 3,186 contexts per locale across 2,943 active IDs; eight added locales use deterministic translated terminology and retain historical proper names when appropriate.
+- Added missing French Foreign Legion officer kepi declaration referencing the already installed entity; no copied asset.
+- Renamed public display title from Polish Patch to Community Patch without changing internal identifiers or folder names.
+- Locale switching and automated translation quality still require live and native-speaker review.
+
+
 ## V5 — Localization coverage
 - Added 588 absent English labels and 3,186 French labels; static coverage across 2,943 active IDs. Generated from locally installed data, preserving existing names where available. Live check pending.
 

@@ -8,6 +8,8 @@
 !/scripts/
 !/scripts/*.ps1
 !/scripts/*.cjs
+!/scripts/terminology-v6.txt
+!/scripts/lobby-v6.txt
 
 # Deny generated artifacts even if placed inside scripts.
 **/*.pak

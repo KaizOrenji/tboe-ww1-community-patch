@@ -1,6 +1,6 @@
 Slug|Asset|CrewCount|Price|English|French|German|Spanish|Italian|Polish|Russian|Ukrainian|Turkish|Chinese
-horse_double|horse_double_rus|1|200|Two-horse team|Attelage de deux chevaux|Zweigespann|Tiro de dos caballos|Tiro a due cavalli|Zaprzeg dwukonny|?????? ???????|????? ???????|Iki atl� kosum|????
-horse_wild_support|horse_wild_support_rus|1|250|Pack horse|Cheval de b�t|Packpferd|Caballo de carga|Cavallo da soma|Kon juczny|??????? ??????|?'????? ????|Y�k at�|??
-wagon_army_transp3|wagon_army_transp3_rus|2|500|Transport wagon|Chariot de transport|Transportwagen|Carro de transporte|Carro da trasporto|W�z transportowy|???????????? ???????|???????????? ???|Nakliye arabas�|????
-cart_ammo_2|cart_ammo_2_rus|2|200|Supply cart|Charrette de ravitaillement|Versorgungskarren|Carro de suministros|Carretto rifornimenti|W�zek zaopatrzeniowy|?????? ?????????|??? ??????????|Ikmal arabas�|?????
-cart_double_ammo_1|cart_double_ammo_1_rus|2|200|Two-horse supply cart|Charrette de ravitaillement � deux chevaux|Zweisp�nniger Versorgungskarren|Carro de suministros de dos caballos|Carro rifornimenti a due cavalli|Dwukonny w�z zaopatrzeniowy|?????? ?????? ?????????|?????? ??? ??????????|Iki atl� ikmal arabas�|?????
+horse_double|horse_double_rus|1|200|Two-horse team|Attelage de deux chevaux|Zweigespann|Tiro de dos caballos|Tiro a due cavalli|Zaprzęg dwukonny|Парная упряжка|Парна упряжка|İki atlı koşum|双马挽队
+horse_wild_support|horse_wild_support_rus|1|250|Pack horse|Cheval de bât|Packpferd|Caballo de carga|Cavallo da soma|Koń juczny|Вьючная лошадь|В'ючний кінь|Yük atı|驮马
+wagon_army_transp3|wagon_army_transp3_rus|2|500|Transport wagon|Chariot de transport|Transportwagen|Carro de transporte|Carro da trasporto|Wóz transportowy|Транспортная повозка|Транспортний віз|Nakliye arabası|运输马车
+cart_ammo_2|cart_ammo_2_rus|2|200|Supply cart|Charrette de ravitaillement|Versorgungskarren|Carro de suministros|Carretto rifornimenti|Wózek zaopatrzeniowy|Телега снабжения|Віз постачання|İkmal arabası|补给手推车
+cart_double_ammo_1|cart_double_ammo_1_rus|2|200|Two-horse supply cart|Charrette de ravitaillement à deux chevaux|Zweispänniger Versorgungskarren|Carro de suministros de dos caballos|Carro rifornimenti a due cavalli|Dwukonny wóz zaopatrzeniowy|Парная телега снабжения|Парний віз постачання|İki atlı ikmal arabası|双马补给车

@@ -138,7 +138,7 @@ for(let era of Object.keys(eras)){
 }
 write('skirmish-validation.json',JSON.stringify({stats,issues,entities:allEntities.size},null,2));
 const armyInc=set.read('set/multiplayer/games/presets/alliances_generic.inc').replace(/^\s*\{armies "usa"\}\s*$/m,'');
-write('resource/set/multiplayer/games/presets/ww1_skirmish_alliances.inc',armyInc);
+write('resource/set/multiplayer/games/presets/ww1_skirmish_alliances.inc',armyInc.replace('/interface/pages/multi/flag_entente','/interface/pages/multi/flag_allies').replace('/interface/pages/multi/flag_central_powers','/interface/pages/multi/flag_axis'));
 const gameBase=zip(path.join(baseRes,'gamelogic.pak'));
 for(const mode of ['battle_zones.set','ammunition.set','evacuation.set','frontlines.set']){
  const f='set/multiplayer/games/'+mode;

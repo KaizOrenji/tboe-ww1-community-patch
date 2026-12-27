@@ -1,5 +1,14 @@
 # Changelog
 
+## V7 - Native skirmish cards, category pictograms and Namur 8v8
+- Namur: neutralized 25 incorrectly player-owned decorative animals; supplied native 16-player metadata and 8 distinct spawn points per team for Battle Zones and Ammunition. Live test pending.
+- Repaired coalition flag paths and localized the doctrine preview heading.
+- All 2,609 active skirmish IDs use native 144x72 and 112x48 BGRA TGA frames; 165 previously missing native portrait cards added. Preserved 2,444 existing V4 card IDs.
+- 150 faction-specific category aliases with high-contrast symbols and short text labels; no reliance on colour alone.
+- Validated all 32,508 frames inside the packed archive. Existing local WW1 art retained where available; no additional generic placeholders needed.
+- Generated card examples visually checked; live verification pending.
+
+
 ## V6 — Community Patch and multilingual coverage
 - Added native locale folder output for default, fr, de, es, it, pl, ru, ua, tr, ch. Validated 3,186 contexts per locale across 2,943 active IDs; eight added locales use deterministic translated terminology and retain historical proper names when appropriate.
 - Added missing French Foreign Legion officer kepi declaration referencing the already installed entity; no copied asset.

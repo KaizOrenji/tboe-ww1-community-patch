@@ -21,6 +21,11 @@ $Output=[IO.Path]::GetFullPath($Output).TrimEnd('\','/')
 if(Test-Path -LiteralPath $Output){throw 'Use a new private output directory'}
 foreach($root in $repo,$GameRoot,$WorkshopMod){if($Output.Equals($root,[StringComparison]::OrdinalIgnoreCase)-or$Output.StartsWith($root+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'Build output must be outside source checkout, original game and Workshop mod'}}
 $modRes=Join-Path $WorkshopMod 'resource'
+# Verify external tooling before starting the expensive native core build. No game assets are imported by this preflight.
+if(!(Test-Path -LiteralPath (Join-Path $ExporterRoot 'gem2_goh_tools/vehicle_io.py') -PathType Leaf)){throw 'ExporterRoot must contain gem2_goh_tools/vehicle_io.py'}
+& $PythonPath -c 'import sys; assert sys.version_info.major == 3; print(sys.version.split()[0])';if($LASTEXITCODE-ne0){throw 'Python 3 preflight failed'}
+$env:WW1_GEM2_EXPORTER_ROOT=$ExporterRoot
+& $BlenderPath -b --python-exit-code 1 --python-expr "import os,sys;sys.path.insert(0,os.environ['WW1_GEM2_EXPORTER_ROOT']);from gem2_goh_tools.vehicle_io import export_vehicle_folder, import_vehicle_folder;print('GEM2 toolkit import preflight passed')";if($LASTEXITCODE-ne0){throw 'Blender/GEM2 toolkit preflight failed'}
 # Core creates Output/package from authorized installed archives; no existing folder is overwritten.
 & (Join-Path $repo 'build.ps1') -GameRoot $GameRoot -WorkshopMod $WorkshopMod -Output $Output
 $pkg=Join-Path $Output 'package';$resource=Join-Path $pkg 'resource';$work=Join-Path $Output 'release-work';[IO.Directory]::CreateDirectory($work)|Out-Null

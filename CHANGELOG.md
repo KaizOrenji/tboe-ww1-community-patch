@@ -1,5 +1,11 @@
 # Changelog
 
+## V8 - Vanilla-inspired WW1 category styling
+- Replaced abstract V7 category symbols with locally generated dark pictorial WW1 cards, muted faction flag strips and subtle text labels, matching the native game menu style.
+- 150 faction-specific categories, 1,200 native TGA states validated. No changes to purchase unit cards, rosters or campaign.
+- Added Namur map name and weather-option translations in all nine supported non-English locales; native 8v8 lobby verified, battle launch pending.
+
+
 ## V7 - Native skirmish cards, category pictograms and Namur 8v8
 - Namur: neutralized 25 incorrectly player-owned decorative animals; supplied native 16-player metadata and 8 distinct spawn points per team for Battle Zones and Ammunition. Live test pending.
 - Repaired coalition flag paths and localized the doctrine preview heading.

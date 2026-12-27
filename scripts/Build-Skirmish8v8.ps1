@@ -67,4 +67,20 @@ try{
  }
 }finally{$zip.Dispose()}
 $localization='localizations/default/interface/text/mission/multi/8v8_namur.pot';$source=[IO.File]::ReadAllText((Join-Path $ModRoot $localization),$utf8);$wrong='msgctxt "mission/multi/4v4_vitebsk/night_weather"';$correct='msgctxt "mission/multi/8v8_namur/night_weather"';if(([regex]::Matches($source,[regex]::Escape($wrong))).Count -ne 1 -or $source.Contains($correct)){throw 'Namur night localization already repaired or changed; review'}; Output $localization ($source.Replace($wrong,$correct));$generated+=$localization
+# Mission display name: the upstream beta lacks this string.
+$nameRel='localizations/default/interface/text/mission_ww1_namur.pot'
+$namePot=@('msgid ""','msgstr ""','"Content-Type: text/plain; charset=UTF-8\n"','','msgctxt "mission/multi/8v8_namur/name"','msgid "Namur"','msgstr ""','') -join "`n"
+Output $nameRel $namePot;$generated+=$nameRel
+
+# Localized mission label and weather options for the supported languages.
+$localized = @'
+{"fr":["Namur","Sélectionnez les conditions météorologiques de la bataille :","Toutes conditions météorologiques","Jour","Nuit"],"de":["Namur","Wähle die Wetterbedingungen für die Schlacht:","Beliebige Wetterbedingungen","Tag","Nacht"],"es":["Namur","Selecciona las condiciones meteorológicas de la batalla:","Cualquier condición meteorológica","Día","Noche"],"it":["Namur","Seleziona le condizioni meteo della battaglia:","Qualsiasi condizione meteo","Giorno","Notte"],"pl":["Namur","Wybierz warunki pogodowe bitwy:","Dowolne warunki pogodowe","Dzień","Noc"],"ru":["Намюр","Выберите погодные условия для боя:","Любые погодные условия","День","Ночь"],"ua":["Намюр","Виберіть погодні умови для бою:","Будь-які погодні умови","День","Ніч"],"tr":["Namur","Muharebe için hava koşullarını seçin:","Herhangi bir hava koşulu","Gündüz","Gece"],"ch":["那慕尔","选择战斗的天气条件：","任意天气条件","白天","夜晚"]}
+'@ | ConvertFrom-Json
+$keys=@('name','weather_options_choices','any_weather','day_weather','night_weather')
+$english=@('Namur','Select the weather conditions for the battle:','Any weather conditions','Daytime','Nighttime')
+foreach($locale in $localized.PSObject.Properties){
+ $po=@('msgid ""','msgstr ""',('"Language: '+$locale.Name+'\n"'),'"Content-Type: text/plain; charset=UTF-8\n"','')
+ for($i=0;$i -lt $keys.Count;$i++){ $po+=@(('msgctxt "mission/multi/8v8_namur/'+$keys[$i]+'"'),('msgid "'+$english[$i]+'"'),('msgstr "'+$locale.Value[$i]+'"'),'') }
+ $relative='localizations/'+$locale.Name+'/interface/text/mission_ww1_namur.po';Output $relative ($po -join "`n");$generated+=$relative
+}
 Output 'validation.json' (([ordered]@{NeutralizedMapPlayers=25;Entities=@($bad|ForEach-Object{$_.Groups[1].Value});PatchFiles=$generated;MissionAudit=$audit;PatherBounds=$bounds;MapEntityCount=$sourceEntities.Count;Notes='Native 16-player metadata and unique 8+8 spawn layout; 25 cows moved to neutral map owner 0; original mission bytes preserved aside from 8 inserted SpawnPoint blocks per mode. Static coordinate bounds and decoration-clearance checks; engine pathability and live 8v8 not yet tested.'}|ConvertTo-Json -Depth 10))

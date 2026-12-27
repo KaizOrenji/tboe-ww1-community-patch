@@ -31,6 +31,7 @@ if($LASTEXITCODE -ne 0){throw 'Icon archive generation failed.'}
 & (Join-Path $s 'Build-Skirmish8v8.ps1') -ModRoot $WorkshopMod -OutputRoot $fix
 & (Join-Path $s 'build-portraits.ps1') -Lab $Output -ModResource $modRes -GameResource $gameRes
 & (Join-Path $s 'build-native-icons-v7.ps1') -ModResource $modRes -SkirmishResource (Join-Path $sk 'patch\resource') -InputArchive (Join-Path $Output 'conquest-portraits\interface.pak') -Output (Join-Path $Output 'skirmish-native-v7')
+& (Join-Path $s 'build-category-style-v8.ps1') -ModResource $modRes -SkirmishResource (Join-Path $sk 'patch\resource') -InputArchive (Join-Path $Output 'skirmish-native-v7\interface.pak') -Output (Join-Path $Output 'skirmish-style-v8')
 $pkg=Join-Path $Output 'package';[IO.Directory]::CreateDirectory($pkg)|Out-Null
 foreach($source in @($fix,(Join-Path $c 'patch'),(Join-Path $sk 'patch'))){
  foreach($kind in @('resource','localizations')){
@@ -43,7 +44,7 @@ foreach($source in @($fix,(Join-Path $c 'patch'),(Join-Path $sk 'patch'))){
   }
  }
 }
-Copy-Item -LiteralPath (Join-Path $Output 'skirmish-native-v7\interface.pak') -Destination (Join-Path $pkg 'resource\interface.pak')
+Copy-Item -LiteralPath (Join-Path $Output 'skirmish-style-v8\interface.pak') -Destination (Join-Path $pkg 'resource\interface.pak')
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'mod.info') -Destination $pkg
 & node (Join-Path $s 'generate-localization-v6.cjs') $Output $WorkshopMod $GameRoot
 if($LASTEXITCODE -ne 0){throw 'V6 localization generation failed.'}

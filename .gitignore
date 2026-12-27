@@ -10,6 +10,17 @@
 !/scripts/*.cjs
 !/scripts/terminology-v6.txt
 !/scripts/lobby-v6.txt
+!/scripts/character-candidates-v11.txt
+!/scripts/russian-horse-v12.txt
+!/optional/
+!/optional/logistics-models/
+!/optional/logistics-models/README.md
+!/optional/logistics-models/Build-LogisticsArt.ps1
+!/optional/logistics-models/inspect.py
+!/optional/logistics-models/create.py
+!/optional/logistics-models/check.py
+!/optional/logistics-models/Build-LogisticsCatalogV16.ps1
+!/optional/logistics-models/Build-RenderedVehicleIcons.ps1
 
 # Deny generated artifacts even if placed inside scripts.
 **/*.pak

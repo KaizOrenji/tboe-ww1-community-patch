@@ -1,5 +1,42 @@
 # Changelog
 
+## V16 - Native Garford and historically supported existing catalog persistence
+- Adds the existing native Garford-Putilov catalogue identity and art to both modes. Ten existing armored-car purchases now carry forward into appropriate later Skirmish periods; seven missing game crew price declarations use exact source-era values. Existing entities and behavior unchanged.
+- Final default localization dedup removes 19 audited exact duplicate keys while preserving all distinct contexts and case aliases. The portable core regression test validates 56 new IDs, 592 native icon states, 10 locales, and 5,958 unique default contexts.
+- Three optional visual logistics model workflows are separate from the core and are never auto-enabled or distributed as generated model/texture files. See the optional source-only workflow.
+
+## V15 - Distinct armored and non-armored menu categories
+- Moves 33 existing exact armored-car asset entries across 11 Skirmish rosters to an AC tab. Tags, groups, prices, AI and all other units remain intact. Eight factions have actual armored-car entries and no empty category is invented.
+- 36 aliases (18 faction-specific VEH/AC pictorial card designs); 288 TGA frames checked. Static validation only; live appearance pending.
+
+## V14 - More source-backed transport
+- Adds the existing Russo-Balt passenger/staff car and distinct Ford Model T light truck in both modes. Four era-specific Skirmish entries and two Conquest research entries, using registered crew and exact installed model/art. Corrects three erroneous upstream default localization entries and supplies ten locales. Generic BEF car omitted as model period was uncertain.
+
+## V13 - Optional local-only models (excluded from portable core)
+- The local experimental model/texture work is not redistributed, bundled, or enabled by the source-only build. The optional catalog utility is provided as source for compatible independently prepared local assets; no source-only build depends on it.
+
+## V12 - Missing support roles
+- 19 Skirmish medical, engineering and supply entries. 12 Conquest support and Russian horse logistics additions; avoided 12 redundant Conquest proposals. Existing game entity behavior unchanged.
+
+## V11 - Additional historically grounded unit groups
+- Seven character families from existing source assets, 24 new Conquest entries and 19 nonduplicated Skirmish entries. Russian medical teams now recruitable; existing rosters and research prerequisites preserved.
+- 288 native card frames and 72 aliases regenerated; no prior icon entries replaced. Live validation pending.
+
+- V10 Conquest: five matching transport and supply vehicles, research entries and ten locale catalogs.
+- V9 flags: separate native historical coalition banners assembled from the installed WW1 faction art; Namur 8v8 tested with 15 AI initialized.
+
+## V10 - Existing WW1 transport and supply vehicles
+- Added five existing local non-combat logistics identities in Skirmish for Austria-Hungary (Austro-Fiat transport/supply), Belgium (Berliet supply), Russia (Austin transport/supply), using existing crew definitions and actual game entity references. All three native eras populated (15 purchase/AI entries).
+- Existing V9 content unchanged. New native artwork only, 60 frames/15 aliases validated; Austin supply uses the corresponding same-family Austin transport image with a SUP marker because exact supply art is unavailable.
+- Austro-Fiat wartime trucks and Russian Austin lorries documented; exact Belgian Berliet variant assigned as present in original mod, not independently established as a specific Belgian historical fleet.
+
+
+## V9 - Faction-specific infantry tabs (live validation pending)
+- Split the 1,517 infantry roster entries into three coherent, faction-adapted groups; 917 entries use a new tab, all 30 era/faction rosters have three populated categories. No change to unit composition, IDs, prices, cooldown grouping, AI or doctrine.
+- Added native WW1 pictorial category aliases and the engine-specific support_menu preview alias. Archive audit: 160 category frames replaced, 500 new entries, nothing else changed.
+- All content generated locally from the authorized dependency. Custom category keys require live validation.
+
+
 ## V8 - Vanilla-inspired WW1 category styling
 - Replaced abstract V7 category symbols with locally generated dark pictorial WW1 cards, muted faction flag strips and subtle text labels, matching the native game menu style.
 - 150 faction-specific categories, 1,200 native TGA states validated. No changes to purchase unit cards, rosters or campaign.

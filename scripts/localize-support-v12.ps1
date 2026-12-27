@@ -1,0 +1,7 @@
+param([Parameter(Mandatory)][string]$Manifest,[Parameter(Mandatory)][string]$Output)
+$ErrorActionPreference='Stop';$utf8=[Text.UTF8Encoding]::new($false)
+$rows=@(Import-Csv $Manifest)
+$names=@{
+ default=@('Medical team','Engineer team','Horse-drawn supply wagon'); fr=@('�quipe m�dicale','�quipe du g�nie','Chariot de ravitaillement hippomobile');de=@('Sanit�tstrupp','Pioniertrupp','Pferdegezogener Versorgungswagen');es=@('Equipo m�dico','Equipo de ingenieros','Carro de suministros tirado por caballos');it=@('Squadra medica','Squadra del genio','Carro rifornimenti a cavalli');pl=@('Zesp�l medyczny','Zesp�l saper�w','Konny w�z zaopatrzeniowy');ru=@('??????????? ??????','???????? ??????','?????? ??????? ?????????');ua=@('??????? ?????','??????? ?????','?????? ??? ??????????');tr=@('Sagl�k ekibi','Istihk�m ekibi','Atl� ikmal arabas�');ch=@('????','????','?????')
+}
+foreach($locale in $names.Keys){$dir=Join-Path $Output "patch\localizations\$locale\interface\text\desc";[IO.Directory]::CreateDirectory($dir)|Out-Null;$lines=@('msgid ""','msgstr ""','"Content-Type: text/plain; charset=UTF-8\n"','');foreach($r in $rows){$idx=switch($r.Role){Medical{0};Engineering{1};Supply{2};default{throw 'Unknown role'}};$en=$names['default'][$idx]+' ('+$r.Year+')';$local=$names[$locale][$idx]+' ('+$r.Year+')';$lines+=('msgctxt "desc/squad/'+$r.ID+'"');$lines+=('msgid "'+$en+'"');$lines+=('msgstr "'+$local+'"');$lines+=''};$ext=if($locale-eq'default'){'pot'}else{'po'};[IO.File]::WriteAllText((Join-Path $dir "desc_squad_ww1polish_support_v12.$ext"),($lines -join "`n"),$utf8)}

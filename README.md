@@ -9,7 +9,7 @@ This repository contains **build scripts only**. All game and Workshop source ma
 - Windows, PowerShell 7.x (System.Drawing and .NET ZIP support).
 - Node.js 22.15+ (the generator uses built-in CRC32 support; tested on Node 26).
 - An installed copy of game 1.069.0, required DLCs for the upstream mod, plus the Workshop dependency 3837084006. Steam App ID 400750.
-- Approximately 3 GB free temporary disk space. Source archives remain read-only.
+- At least 12 GB free temporary disk space (multiple locally generated interface archives). Source archives remain read-only.
 - The exact upstream beta version used in December 2026; later versions may introduce incompatible data. The generator validates expected structures and can stop if upstream changes.
 
 ## Build locally
@@ -20,9 +20,9 @@ From the repository in a PowerShell 7 terminal:
 pwsh -NoProfile -File ./build.ps1 -GameRoot 'X:\SteamLibrary\steamapps\common\Call to Arms - Gates of Hell' -WorkshopMod 'X:\SteamLibrary\steamapps\workshop\content\400750\3837084006'
 ```
 
-Pass a new `-Output 'X:\path\new-build'` directory if desired; default is `./build`. Existing directories are deliberately rejected. The script runs Conquest and Skirmish generators, constructs V3 native menu aliases, generates local text and DDS repairs, creates V4 campaign card archive, V7 native skirmish cards and V8 native-style category cards, repairs coalition flag references and Namur 8v8 metadata/spawn placement, merges isolated outputs, and generates V6 language catalogs. It does not launch Steam or install anything. Outputs are local only.
+Pass a new `-Output 'X:\path\new-build'` directory if desired; default is `./build`. Existing directories are deliberately rejected. The script runs Conquest and Skirmish generators, constructs V3 native menu aliases, generates local text and DDS repairs, creates the V4 campaign card archive, V7 native skirmish cards, V8 native-style category cards, V9 faction-specific infantry grouping, V10 logistics, V11 character groups, V12 support gaps, V14 additional passenger/transport vehicles, V15 armored-car categories, V16 native Garford and armored-car era carry-forwards, repairs coalition flag references and Namur 8v8 metadata/spawn placement, merges isolated outputs, and generates V6 language catalogs. It does not launch Steam or install anything. Outputs are local only. The default source-only core does **not** include V13 experimental local model/texture conversions (ambulances or the British Mark IV cosmetic model); no catalog entries requiring those local-only model assets are enabled by build.ps1. The optional Mark IV catalog script requires a compatible independently prepared local asset and graphics; it is not called by the public build. V16 optional local Fiat 18 BL, Peugeot Type 1525 and Latil TAR model generators are also **not** called or installed by the core build. See [optional local logistics workflow](optional/logistics-models/README.md) for the separate source-only procedure.
 
-All source scripts pass syntax checks. A clean local build was independently reproduced through V5, and V6 was generated and merged on the same isolated build. V7 was separately generated and statically validated from the V4 portrait archive. The earlier locally generated patch was tested in game for key features, not across every faction and phase.
+The source-only pipeline runs all generators and validates inputs as it builds. A fresh isolated build completed through V15, followed by V16 core regression tests on that clean package. Final validation checked 30 rosters, 56 added catalogue IDs, 592 native TGA states, all ten locales (zero missing or duplicate added-unit labels), and 5,958 distinct default localization contexts with no exact duplicates. The ten armored-car era carry-forwards and seven source-backed crew pricing declarations were also verified. See generated `core-validation.json`. The earlier locally generated patch was tested in game for selected features, not across every faction and phase; later V14/V15 additions and custom categories require live game confirmation.
 
 ## Install / remove
 
@@ -33,6 +33,14 @@ All source scripts pass syntax checks. A clean local build was independently rep
 5. Remove the patch by deactivating it and deleting only that local mod folder. Do not delete the upstream mod or original game.
 
 ## Scope / limitations
+
+- V16 adds the existing native Garford catalogue identity in both modes and carries forward ten verified existing armored-car purchases into missing later Skirmish eras with exact game crew price declarations. The final default locale dedup removes only 19 audited exact duplicate keys, preserving all distinct and case-specific keys.
+
+- V11 adds 24 Conquest character groups and 19 nonduplicated Skirmish groups using existing local breeds. V12 restores period-specific medical/engineering/supply gaps, including 19 Skirmish entries and selected nonduplicated Conquest support entries.
+- V14 introduces the existing noncombat Russo-Balt staff car and distinct Ford Model T light truck in both modes. Source-backed availability and labels are verified; the generic BEF car was deliberately omitted because its source model's period is uncertain.
+- V15 moves only exact original armored-car entity identities (33 entries in the tested dependency) into a dedicated AC menu, leaving normal VEH transport separate. All group assignments, costs and entity behavior remain unchanged; empty categories are not fabricated. Custom menu layouts still need runtime verification.
+
+- V9 splits the original infantry listing into three formation-based tabs per faction. Example: France national/colonial/expeditionary, UK home/dominions/Indian, Russia core/Baltic/legions. Underrepresented formations remain genuinely small; no duplicate or invented units. Static checks confirm all 90 faction-era-tab combinations nonempty. Custom button names require in-game verification before this feature is considered stable. Other modes, groups and costs are unchanged.
 
 - 10 asset-backed factions, native Conquest technology organisation, era progressions, and separate Skirmish rosters/categories.
 - US faction not currently offered because the necessary 1917/18 assets were not present in the tested dependency. No WWII substitute used.

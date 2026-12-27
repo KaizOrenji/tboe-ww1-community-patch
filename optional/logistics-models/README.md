@@ -1,5 +1,7 @@
 # Optional local logistics model workflow (not enabled in core build)
 
+> **EXPERIMENTAL / exact-only users:** This source workflow generates approximate local historical visual variants, not verified exact native model identities. It is not part of the default native-only core or strict V19 configuration and is not recommended under the exact-only choice.
+
 These six source scripts are separate from the reproducible core. They reproduce local visual interpretations of Fiat 18 BL, Peugeot Type 1525 and Latil TAR using authorized, locally installed game/Workshop donor files. The repository does not include generated models, textures, renders, donor files, binary exports, the third-party importer/exporter or upstream assets. The output remains local and must not be redistributed without appropriate permission.
 
 ## Requirements

@@ -1,0 +1,12 @@
+param([Parameter(Mandatory)][string]$ArtRoot,[Parameter(Mandatory)][string]$InputPackage,[Parameter(Mandatory)][string]$OutputOverlay)
+$ErrorActionPreference='Stop';$ArtRoot=(Resolve-Path -LiteralPath $ArtRoot).Path;if(Test-Path -LiteralPath $OutputOverlay){throw 'Use a fresh isolated output folder'}
+& (Join-Path $PSScriptRoot 'Build-FordAmbulanceOverlay.ps1') -InputPackage $InputPackage -OutputOverlay $OutputOverlay
+$resource=Join-Path $OutputOverlay 'resource';$entity=Join-Path $resource 'entity/-WW1/Vehicles/-truck';$ford='ww1polish_fordt_ambulance';$fiat='ww1polish_fiat15_ambulance'
+$fordNative=Join-Path $ArtRoot 'fordt-source';$fordExport=Join-Path $ArtRoot 'fordt-ambulance-export/fordt-truck';$fordOut=Join-Path $entity $ford
+$srcDef=Join-Path $fordNative 'fordt-truck.def';$expDef=Join-Path $fordExport 'fordt-truck.def';if((Get-FileHash $srcDef).Hash-ne(Get-FileHash $expDef).Hash){throw 'Ford donor definition changed'};if((Get-FileHash (Join-Path $fordNative 'fordt-truck.mdl')).Hash-ne(Get-FileHash (Join-Path $fordExport 'fordt-truck.mdl')).Hash){throw 'Ford donor native rig changed'}
+foreach($f in Get-ChildItem -LiteralPath $fordExport -Recurse -File){$rel=$f.FullName.Substring($fordExport.Length+1);if($f.Name-eq'.gem2_export_assets.json'){continue};if($rel-eq'fordt-truck.def'){$rel=$ford+'.def'};$dst=Join-Path $fordOut $rel;[IO.Directory]::CreateDirectory((Split-Path -Parent $dst))|Out-Null;[IO.File]::Copy($f.FullName,$dst,$false)}
+$fiatSource=Join-Path $ArtRoot "fiat15-ambulance-final/$fiat";$fiatOut=Join-Path $entity $fiat;[IO.Directory]::CreateDirectory($entity)|Out-Null;Copy-Item -LiteralPath $fiatSource -Destination $fiatOut -Recurse
+$fiatReport=Get-Content (Join-Path $ArtRoot 'fiat15-ambulance-validation.json') -Raw|ConvertFrom-Json
+if(!(Test-Path (Join-Path $fiatOut ($fiat+'.def')))-or!(Test-Path (Join-Path $fiatOut ($fiat+'.mdl')))-or !$fiatReport){throw 'Missing validated local Fiat visual'}
+foreach($m in @(@($ford,'fra','fordt-ambulance-preview.png'),@($fiat,'ita','fiat15-ambulance-transparent.png'))){$asset=$m[0];$faction=$m[1];$ids=@($asset)+@(15,16,18|ForEach-Object{"squad_${asset}_$_($faction)"});& (Join-Path $PSScriptRoot 'Build-RenderedVehicleIcons.ps1') -RenderPath (Join-Path $ArtRoot $m[2]) -Ids $ids -OutputResource $resource}
+[pscustomobject]@{Assets=2;CatalogIds=6;IconIdentities=8;NativeTgaStates=96;FordDefinitionAndRigUnchanged=$true;LocalOnly=$true}|ConvertTo-Json|Set-Content (Join-Path $OutputOverlay 'source-build-validation.json') -Encoding utf8

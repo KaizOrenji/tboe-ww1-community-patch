@@ -1,0 +1,6 @@
+param([Parameter(Mandatory)][string]$EffectiveResource,[Parameter(Mandatory)][string]$ModResource,[Parameter(Mandatory)][string]$ArtRoot,[Parameter(Mandatory)][string]$Output)
+$ErrorActionPreference='Stop';$ArtRoot=(Resolve-Path -LiteralPath $ArtRoot).Path;if(Test-Path -LiteralPath $Output){throw 'Use a new private output folder'}
+$report=Get-Content (Join-Path $ArtRoot 'native-skin-validation.json') -Raw|ConvertFrom-Json;if($report.OriginalGeometryAnimationVolumeHashes-ne40-or !$report.OriginalDefinitionUnchanged-or !$report.DDSLayoutUnchanged){throw 'Missing strict native cosmetic validation'}
+& (Join-Path $PSScriptRoot 'Build-StrictMarkIVCatalog.ps1') -EffectiveResource $EffectiveResource -ModResource $ModResource -Output $Output
+$dest=Join-Path $Output 'patch/resource/entity/-WW1/Vehicles/-tank/ww1polish_markiv_british';[IO.Directory]::CreateDirectory((Split-Path -Parent $dest))|Out-Null;Copy-Item -LiteralPath (Join-Path $ArtRoot 'markiv-british-visual') -Destination $dest -Recurse
+& (Join-Path $PSScriptRoot 'Build-RenderedVehicleIcons.ps1') -RenderPath (Join-Path $ArtRoot 'markiv-british-preview.png') -Ids @('ww1polish_markiv_british') -OutputResource (Join-Path $Output 'patch/resource')

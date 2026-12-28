@@ -1,3 +1,5 @@
+> **V44 candidate documentation branch (source only).** The new [UI candidate review](docs/V44-UI-CANDIDATE.md) records independent QA and release limitations. It is not installable, not an update to the historical integrated build below, and contains no generated localization, archive, image, model, or Workshop payload. The separate planned vehicle expansion is not included. Do not treat the historical build instructions as a V44 installer.
+
 # TBOE WW1 - Community Patch (source only)
 
 Unofficial community patch for **Call to Arms – Gates of Hell: Ostfront 1.069.0** and the Steam Workshop mod [The Total Battle of Empires Beta Test (3837084006)](https://steamcommunity.com/sharedfiles/filedetails/?id=3837084006).

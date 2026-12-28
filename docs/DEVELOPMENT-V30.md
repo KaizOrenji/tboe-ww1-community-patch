@@ -13,7 +13,7 @@ The successful alternative used the project's existing native GEM2 visual import
 - 21 unit-card identifiers, each with three native sizes and four existing visual states (252 image frames).
 - Eight existing crate entity references. Their definition, visual mesh, model and material checksums match; there are exactly two distinct original diffuse texture checksums. The French and Italian diffuse bytes match; the other five faction references share their existing native asset variant.
 - Both textures were visually reviewed: one warmer wood and one cooler gray wood. Neither displayed a national emblem in the captured view. No new emblem, variant, model or gameplay attribute was invented.
-- Formats: portrait_squad 112�140, unit_icon 144�72 and unit_icon_small 112�48. All are native 32-bit type-2 TGA, four existing state suffixes, original outer border ring and per-pixel alpha preserved.
+- Formats: portrait_squad 112×140, unit_icon 144×72 and unit_icon_small 112×48. All are native 32-bit type-2 TGA, four existing state suffixes, original outer border ring and per-pixel alpha preserved.
 - V27 and V30 package each contain 305 files. Only resource/interface.pak changed; 304 other files are byte-identical.
 - The interface archive keeps 49,988 entries. Exactly 252 existing paths were replaced. 49,736 unaffected entries match the original local record, compressed and inflated bytes and CRC. No added paths or collisions.
 
